@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getPublishedApps } from "@/lib/apps/public";
 import ApkSafetyNotice from "@/components/apps/ApkSafetyNotice";
+import { PageHero } from "@/components/sections/PageHero";
+import { Container } from "@/components/ui/Container";
+import { CmsImage } from "@/components/media/CmsImage";
 
 export const revalidate = 60;
 
@@ -9,37 +12,25 @@ export default async function AppsPage() {
   const apps = await getPublishedApps();
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-4 py-12 sm:px-6">
-      <header className="mb-10">
-        <p className="text-sm font-semibold uppercase tracking-wider text-field-700">
-          Ntinginya Tech
-        </p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight">Our Apps</h1>
-        <p className="mt-3 max-w-2xl text-deep/70">
-          Discover and download applications built and published by Ntinginya Tech.
-        </p>
-      </header>
-
-      <ApkSafetyNotice />
-
-      {!apps.length ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-deep/70">
-          No published apps are available yet.
-        </p>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <>
+      <PageHero crumb="Apps" title="Software made to move with you." description="Discover applications built and published by Ntinginya Tech, with clear release information and secure, direct APK distribution." />
+      <section className="bg-mist py-12 sm:py-16">
+        <Container>
+          <ApkSafetyNotice />
+          {!apps.length ? (
+            <p className="rounded-2xl border border-dashed border-deep/20 bg-paper p-8 text-center text-deep/70">
+              No published apps are available yet.
+            </p>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((app) => (
             <article
               key={app.id}
-              className="flex flex-col rounded-2xl border border-deep/15 bg-paper p-6 transition hover:border-deep/40"
+              className="app-release-card flex flex-col rounded-2xl border border-deep/10 bg-white p-6 shadow-card"
             >
               <div className="flex items-center gap-4">
                 {app.icon_url ? (
-                  <img
-                    src={app.icon_url}
-                    alt=""
-                    className="h-16 w-16 rounded-xl object-cover"
-                  />
+                  <CmsImage src={app.icon_url} alt="" width={64} height={64} sizes="64px" className="h-16 w-16 rounded-xl object-cover" />
                 ) : (
                   <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-mist text-2xl font-bold">
                     {app.name.slice(0, 1)}
@@ -66,7 +57,7 @@ export default async function AppsPage() {
               <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
                 <a
                   href={`/api/apps/${app.latestRelease.id}/download`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg bg-deep px-4 text-sm font-semibold text-white transition hover:bg-field-800"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-deep px-5 text-sm font-semibold text-white transition hover:bg-field-800"
                 >
                   Download APK
                 </a>
@@ -80,8 +71,10 @@ export default async function AppsPage() {
               </div>
             </article>
           ))}
-        </div>
-      )}
-    </main>
+            </div>
+          )}
+        </Container>
+      </section>
+    </>
   );
 }

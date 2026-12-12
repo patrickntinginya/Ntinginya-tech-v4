@@ -75,9 +75,13 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="border-b border-deep/10 bg-mist">
+        <header className="article-hero relative isolate overflow-hidden border-b border-deep/10 bg-deep">
+          <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
+            <div className="absolute -right-20 -top-32 h-[32rem] w-[32rem] rounded-full border border-white/30" />
+            <div className="absolute -right-4 -top-16 h-[27rem] w-[27rem] rounded-full border border-maize-300/50" />
+          </div>
           <Container className="py-14 sm:py-20">
-            <nav aria-label="Breadcrumb" className="font-sans text-sm text-deep/75">
+            <nav aria-label="Breadcrumb" className="relative font-sans text-sm text-white/60">
               <ol className="flex flex-wrap items-center gap-2">
                 <li><Link href="/" className="underline-offset-4 hover:underline">Home</Link></li>
                 <li aria-hidden="true">/</li>
@@ -85,17 +89,17 @@ export default async function ArticlePage({ params }: Props) {
               </ol>
             </nav>
             {post.category ? (
-              <p className="mt-6">
-                <Link href={`/news?category=${post.category.slug}`} className="rounded-md bg-field-100 px-2 py-1 font-sans text-xs font-semibold text-field-800 hover:bg-field-300">
+              <p className="relative mt-8">
+                <Link href={`/news?category=${post.category.slug}`} className="rounded-full bg-white/10 px-3 py-1.5 font-sans text-xs font-semibold text-maize-300 hover:bg-white/15">
                   {post.category.name}
                 </Link>
               </p>
             ) : null}
-            <h1 className="mt-4 max-w-4xl font-sans text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-5xl">
+            <h1 className="relative mt-5 max-w-5xl font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-balance text-white sm:text-6xl lg:text-7xl">
               {post.title}
             </h1>
-            {post.excerpt ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-deep/80 sm:text-xl">{post.excerpt}</p> : null}
-            <p className="mt-6 font-sans text-sm text-deep/75">
+            {post.excerpt ? <p className="relative mt-6 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">{post.excerpt}</p> : null}
+            <p className="relative mt-7 font-sans text-sm text-white/55">
               {post.author_name ? <>By {post.author_name} · </> : null}
               <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
               {post.updated_at && post.updated_at.slice(0, 10) !== post.published_at.slice(0, 10) ? (
@@ -105,10 +109,10 @@ export default async function ArticlePage({ params }: Props) {
           </Container>
         </header>
 
-        <div className="bg-paper py-12 sm:py-16">
+        <div className="article-reading-surface bg-paper py-12 sm:py-16">
           <Container>
             {post.featured_image ? (
-              <figure className="mx-auto mb-10 max-w-4xl">
+              <figure className="article-cover mx-auto mb-12 max-w-6xl overflow-hidden rounded-3xl shadow-lift">
                 <CmsImage
                   src={post.featured_image}
                   alt={post.title}
@@ -116,7 +120,7 @@ export default async function ArticlePage({ params }: Props) {
                   height={900}
                   sizes="(min-width: 1024px) 896px, 100vw"
                   priority
-                  className="h-auto w-full rounded-2xl object-cover"
+                  className="aspect-[16/8] h-auto w-full object-cover"
                 />
               </figure>
             ) : null}

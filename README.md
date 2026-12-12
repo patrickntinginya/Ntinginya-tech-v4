@@ -34,16 +34,17 @@ Google Search Console verification are unchanged. Drop the files over the reposi
 | Netlify | `netlify.toml` with `@netlify/plugin-nextjs`, Node 22. **Unchanged** |
 | Env vars | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`. No new variables added |
 | Already good | Mostly Server Components (client only: Header, contact form, login, admin editors), `next/font`, skip link, reduced-motion CSS, 44px tap targets, honest status labels (LIVE/MVP/IN DEVELOPMENT/PROPOSED/FUTURE) |
-| Problems found | CMS images used raw `<img>` (no resizing/AVIF/WebP); no shared card/radius/shadow tokens; `.env.example` and `.gitignore` were missing from the uploaded ZIP; no `.eslintrc` (so `npm run lint` prompts); no Expert Network; Masterclass, R&D and Agriculture pages lacked the requested sections; hero copy differed from the brief |
+| Problems found | CMS images used raw `<img>` (no resizing/AVIF/WebP); no shared card/radius/shadow tokens; `.env.example` and `.gitignore` were missing from the uploaded ZIP; no Expert Network; Masterclass, R&D and Agriculture pages lacked the requested sections; hero copy differed from the brief |
 
 ## 2. What changed
 
 **Design system**
-- CSS variables in `globals.css` (`--radius-card`, `--radius-control`, `--shadow-card`, `--shadow-lift`, `--duration-base`, `--ease-brand`) mapped to Tailwind (`rounded-card`, `shadow-card`, `duration-base`, `ease-brand`). Colours are unchanged, as `AGENTS.md` requires.
+- CSS variables in `globals.css` define shared radii, shadows, spacing rhythm and motion curves. Colours use the existing Ntinginya palette, as `AGENTS.md` requires.
 - New reusable pieces: `ui/Card`, `ui/EmptyState`, `ui/FormField` (shared `Field` + `inputClass`), `ui/JsonLd`, `media/CmsImage`, `.reveal` and `.lift` utility classes.
+- Shared page, publication, form and admin surfaces use the same type scale, spacing, focus states, responsive rules and reduced-motion behavior.
 
 **Pages and features**
-- **Home**: hero is now "Technology. Agriculture. Innovation." with the requested supporting text and the CTAs "Explore Solutions" / "Work With Us". Added *Latest from the Innovation Hub* (CMS-driven, hidden until an article exists) and an *Expert Network* call to action. All existing sections are kept.
+- **Home**: cinematic hero with original Ntinginya artwork, AI and innovation storytelling, the Life OS / Business OS / Agro Connect product showcase, engineering and digital solutions, company vision, plus the existing CMS article, topic and app content.
 - **Solutions**: six reusable cards (Software, Web, Mobile, AI, Business systems, Digital transformation) with icon, description, CTA that pre-fills the contact form, and hover lift. Existing `#ai` anchor still works.
 - **Agriculture**: four category cards (Farming, Livestock, Agricultural Education, AgriTech) plus the newest articles from the existing `agriculture-livestock` CMS category.
 - **Innovation Hub** (`/innovation`): CMS-driven article grid with seven topic filters, pagination and cards showing image, title, description, country, category, date and Read more. Existing research content is kept below it.
@@ -52,7 +53,9 @@ Google Search Console verification are unchanged. Drop the files over the reposi
 - **Projects**: the existing `/products` route is the project showcase. `Product` gained optional `technologies`, `url`, `image`, `featured`; they display only when filled in.
 - **Expert Network** (new `/network`): "Join the Ntinginya Tech Network" with the requested fields. It reuses `/api/contact`, so applications are validated server-side, rate-limited, stored in the existing `messages` table (visible in `/admin/messages`, subject starts with "Expert Network:") and emailed via Resend. No new table, route handler or backend.
 - **Contact**: "Subject" is now a "Service" select (stored in the same `subject` column), phone validation added, shared accessible `Field`.
-- **Navigation**: added Network; desktop bar omits "Home" (the logo links home) so ten links still fit.
+- **Navigation**: desktop links are grouped into accessible product, expertise, insights and company menus; mobile navigation retains every existing destination and supports Escape-to-close.
+- **Publication and apps**: article detail pages use a dedicated editorial layout, and app distribution pages present release details and APK actions in a consistent responsive layout.
+- **Admin**: dashboard, CMS, media, app and settings routes retain their existing auth and actions while sharing an updated responsive studio shell and control styling.
 
 **Performance**
 - CMS images use `next/image` (AVIF/WebP, responsive `sizes`, lazy loading, reserved width/height) when hosted on this project's Supabase storage; any other https image falls back to a lazy `<img>`. `next.config.mjs` allow-lists the Supabase host derived from the existing `NEXT_PUBLIC_SUPABASE_URL`.

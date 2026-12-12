@@ -6,11 +6,11 @@ import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
-    <footer className="surface-dark bg-deep text-white">
-      <Container className="grid gap-12 py-16 lg:grid-cols-12">
+    <footer className="site-footer surface-dark bg-deep text-white">
+      <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Logo dark />
-          <p className="mt-6 max-w-sm font-sans text-xl font-semibold leading-snug text-balance">{siteConfig.tagline}</p>
+          <p className="mt-6 max-w-sm font-sans text-2xl font-semibold leading-snug tracking-tight text-balance">{siteConfig.tagline}</p>
           <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-white/70">
             Practical reporting and guides on technology, business, finance and digital opportunities, with perspectives
             rooted in Tanzania and relevant across Africa and beyond.

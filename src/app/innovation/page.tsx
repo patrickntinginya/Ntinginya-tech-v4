@@ -31,6 +31,7 @@ export default async function InnovationPage({ searchParams }: { searchParams: P
   return (
     <>
       <PageHero
+        variant="editorial"
         crumb="AI & Innovation"
         title="AI & Innovation"
         description={topic.description}

@@ -50,6 +50,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHero
+        variant="editorial"
         crumb="Articles"
         title="Ideas for a changing digital world."
         description="Explore practical reporting and guides on technology, AI, entrepreneurship, personal finance and digital work."

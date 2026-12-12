@@ -6,7 +6,7 @@ type Variant = "primary" | "dark" | "outline" | "outline-light" | "maize";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center rounded-lg text-center font-sans font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-full text-center font-sans font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-field-500 focus-visible:ring-offset-2";
 
 const variants: Record<Variant, string> = {
   primary: "bg-field-700 text-white hover:bg-field-800",

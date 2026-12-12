@@ -23,10 +23,15 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const forbidden = first(sp.error) === "forbidden";
 
   return (
-    <section className="bg-mist py-14 sm:py-20">
-      <Container>
-        <div className="mx-auto max-w-md rounded-2xl border border-deep/15 bg-paper p-6 sm:p-8">
-          <h1 className="font-sans text-3xl font-semibold tracking-tight">Sign in</h1>
+    <section className="site-login-stage relative isolate overflow-hidden py-16 sm:py-24">
+      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
+        <div className="absolute -right-20 top-0 h-96 w-96 rounded-full border border-white/40" />
+        <div className="absolute -right-8 top-12 h-72 w-72 rounded-full border border-maize-300/50" />
+      </div>
+      <Container className="relative">
+        <div className="mx-auto max-w-md rounded-3xl border border-white/30 bg-paper p-6 shadow-lift sm:p-9">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-field-800">Ntinginya Tech / Secure access</p>
+          <h1 className="mt-3 font-sans text-3xl font-semibold tracking-tight">Sign in</h1>
           <p className="mt-2 text-base text-deep/75">Administrator access for Ntinginya Tech.</p>
           {forbidden ? (
             <p role="alert" className="mt-5 rounded-lg border border-red-700/40 bg-red-50 p-3 font-sans text-sm text-red-900">
