@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <PageHero crumb="Products" title={product.name} description={product.summary}>
+      <PageHero variant="product" crumb="Products" title={product.name} description={product.summary}>
         <p className="font-sans text-sm text-deep/75">{product.category}</p>
         <StatusBadges statuses={product.badges} className="mt-3" />
       </PageHero>
@@ -51,6 +51,17 @@ export default async function ProductPage({ params }: Props) {
       <section className="bg-paper py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-7">
+            <div className="product-detail-art" aria-hidden="true">
+              <div className="product-detail-art-inner">
+                <p className="font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-field-800">{product.category}</p>
+                {(product.scope.length ? product.scope.slice(0, 3) : ["Designed with care", "Built to grow", "Made for real life"]).map((item, index) => (
+                  <div key={item} className="product-detail-art-line">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
             {product.problem ? (
               <div>
                 <h2 className="font-sans text-2xl font-semibold tracking-tight">{entry ? "About" : "Problem it solves"}</h2>
@@ -86,7 +97,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-dashed border-deep/40 p-6 sm:p-8">
+            <div className="rounded-2xl border border-deep/10 bg-white p-6 shadow-card sm:p-8">
               <h2 className="font-sans text-xl font-semibold tracking-tight">Status</h2>
               <p className="mt-3 text-base leading-relaxed text-deep/85">{product.statusNote}</p>
               <ButtonLink

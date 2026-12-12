@@ -33,7 +33,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cn("relative scroll-mt-20", spacings[spacing], tones[tone], className)}>
+    <section id={id} className={cn("site-section relative scroll-mt-20", spacings[spacing], tones[tone], className)}>
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

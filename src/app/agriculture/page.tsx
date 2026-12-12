@@ -15,6 +15,7 @@ export default function AgriculturePage() {
   return (
     <>
       <PageHero
+        variant="agriculture"
         crumb="Agriculture"
         title="Agriculture and livestock, one of our biggest opportunities."
         description="Our long-term agricultural vision is ambitious. We are being clear that it is a vision, and that each step will be researched, tested and adapted to Tanzania."

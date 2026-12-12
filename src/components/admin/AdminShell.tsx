@@ -88,12 +88,13 @@ export function AdminShell({ name, role, unread, children }: { name: string; rol
   }, [open]);
 
   return (
-    <div className="min-h-screen bg-mist lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="admin-shell min-h-screen bg-mist lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       {/* Desktop sidebar */}
-      <aside className="hidden border-r border-deep/10 bg-paper lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:p-4">
+      <aside className="admin-sidebar hidden border-r border-deep/10 bg-paper lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:p-4">
         <div>
-          <Link href="/admin" className="mb-6 block px-3 pt-2 font-sans text-lg font-semibold tracking-tight">
-            Ntinginya Tech <span className="block text-xs font-medium text-deep/65">Admin</span>
+          <Link href="/admin" className="mb-7 flex items-center gap-3 px-3 pt-2 font-sans text-lg font-semibold tracking-tight">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-deep text-lg font-semibold text-maize-300">N</span>
+            <span>Ntinginya Tech <span className="mt-1 block font-sans text-[0.65rem] font-semibold uppercase tracking-[0.17em] text-field-700">Studio / Admin</span></span>
           </Link>
           <Nav unread={unread} pathname={pathname} />
         </div>
@@ -101,8 +102,9 @@ export function AdminShell({ name, role, unread, children }: { name: string; rol
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-deep/10 bg-paper px-4 lg:hidden">
-        <Link href="/admin" className="font-sans text-base font-semibold">
+      <header className="admin-mobile-header sticky top-0 z-40 flex h-14 items-center justify-between border-b border-deep/10 bg-paper px-4 lg:hidden">
+        <Link href="/admin" className="flex items-center gap-2 font-sans text-base font-semibold">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-deep text-sm text-maize-300">N</span>
           Ntinginya Admin
         </Link>
         <button
@@ -125,7 +127,7 @@ export function AdminShell({ name, role, unread, children }: { name: string; rol
         </div>
       ) : null}
 
-      <div className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</div>
+      <div className="admin-main min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</div>
     </div>
   );
 }

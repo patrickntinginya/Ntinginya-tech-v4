@@ -54,10 +54,10 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="home-hero relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-deep text-white">
+      <section className="home-hero relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-deep text-white">
         <div className="home-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:py-24">
-          <div className="max-w-3xl">
+          <div className="home-hero-copy max-w-3xl">
             <p className="flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-maize-300 sm:text-sm">
               <span aria-hidden="true" className="h-px w-8 bg-maize-300" />
               Built in Tanzania. Made for what&apos;s next.
@@ -79,30 +79,78 @@ export default async function HomePage() {
             <p className="mt-8 font-sans text-sm text-white/55">People-first technology. African perspective. Global ambition.</p>
           </div>
 
-          <div className="home-hero-art relative mx-auto aspect-square w-full max-w-[34rem]" aria-hidden="true">
-            <div className="home-hero-orbit home-hero-orbit-one" />
-            <div className="home-hero-orbit home-hero-orbit-two" />
-            <div className="home-hero-orbit home-hero-orbit-three" />
-            <div className="home-hero-core">
-              <span className="home-hero-core-mark">N</span>
-              <span className="mt-3 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/55">Ntinginya Tech</span>
-            </div>
-            <div className="home-hero-node home-hero-node-life">
-              <span className="home-hero-node-symbol">01</span>
-              <span>Life systems</span>
-            </div>
-            <div className="home-hero-node home-hero-node-business">
-              <span className="home-hero-node-symbol">02</span>
-              <span>Business tools</span>
-            </div>
-            <div className="home-hero-node home-hero-node-agro">
-              <span className="home-hero-node-symbol">03</span>
-              <span>Agri innovation</span>
-            </div>
-            <div className="home-hero-caption">
+          <div className="home-hero-art relative mx-auto aspect-[1.05] w-full max-w-[38rem]" aria-hidden="true">
+            <svg className="home-hero-artwork absolute inset-0 h-full w-full" viewBox="0 0 640 600" fill="none">
+              <defs>
+                <linearGradient id="glass-front" x1="221" y1="170" x2="412" y2="438" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#DCEEE2" stopOpacity=".34" />
+                  <stop offset="1" stopColor="#3A9A62" stopOpacity=".08" />
+                </linearGradient>
+                <linearGradient id="glass-side" x1="429" y1="178" x2="495" y2="427" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FAD25C" stopOpacity=".32" />
+                  <stop offset="1" stopColor="#FAD25C" stopOpacity=".02" />
+                </linearGradient>
+                <linearGradient id="glass-top" x1="298" y1="123" x2="424" y2="216" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#fff" stopOpacity=".58" />
+                  <stop offset="1" stopColor="#9AD3B0" stopOpacity=".12" />
+                </linearGradient>
+                <radialGradient id="art-light" cx="0" cy="0" r="1" gradientTransform="matrix(0 240 -240 0 344 269)" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#F5B700" stopOpacity=".28" />
+                  <stop offset="1" stopColor="#F5B700" stopOpacity="0" />
+                </radialGradient>
+                <filter id="art-shadow" x="162" y="105" width="370" height="424" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="22" />
+                </filter>
+              </defs>
+              <ellipse cx="344" cy="272" fill="url(#art-light)" rx="225" ry="230" />
+              <g opacity=".38" stroke="#9AD3B0">
+                <path d="M37 388c78-64 132-77 205-70 78 7 110 49 184 40 56-7 104-42 177-83" />
+                <path d="M24 414c84-64 143-75 219-67 77 8 113 47 183 39 61-7 115-41 190-85" />
+                <path d="M13 442c92-70 152-79 235-70 76 8 113 46 184 37 63-8 118-43 195-88" />
+                <path d="M6 471c96-72 162-81 247-71 77 9 115 45 185 36 65-8 123-43 198-87" />
+                <path d="M15 501c95-71 165-79 250-68 75 10 114 44 185 33 65-10 118-45 188-85" />
+                <path d="M43 529c84-64 153-71 232-62 72 9 116 41 181 30 55-9 102-34 160-67" />
+              </g>
+              <g opacity=".28" stroke="#FAD25C">
+                <path d="M95 192c51-55 113-90 183-102 75-14 145 5 205 52" />
+                <path d="M82 220c56-60 123-97 199-110 83-15 158 6 221 57" />
+                <path d="M74 251c61-63 132-101 215-115 89-15 166 8 229 64" />
+              </g>
+              <ellipse cx="350" cy="443" fill="#0A2A30" fillOpacity=".7" filter="url(#art-shadow)" rx="143" ry="35" />
+              <path d="M231 183 341 119l153 75-112 66-151-77Z" fill="url(#glass-top)" stroke="#DCEEE2" strokeOpacity=".7" />
+              <path d="m231 183 151 77v201l-151-85V183Z" fill="url(#glass-front)" stroke="#DCEEE2" strokeOpacity=".55" />
+              <path d="m382 260 112-66v205l-112 62V260Z" fill="url(#glass-side)" stroke="#FAD25C" strokeOpacity=".48" />
+              <path d="m259 204 95-55 104 52-96 56-103-53Z" stroke="#fff" strokeOpacity=".48" />
+              <path d="m258 231 102 53v143l-102-58V231Z" fill="#0A2A30" fillOpacity=".25" stroke="#DCEEE2" strokeOpacity=".28" />
+              <path d="M278 342c14-35 31-54 50-54 17 0 27 16 41 14 12-2 23-19 38-42" stroke="#FAD25C" strokeWidth="2" />
+              <circle cx="278" cy="342" r="4" fill="#FAD25C" />
+              <circle cx="328" cy="288" r="4" fill="#FAD25C" />
+              <circle cx="369" cy="302" r="4" fill="#FAD25C" />
+              <circle cx="407" cy="260" r="4" fill="#FAD25C" />
+              <path d="M408 186v-32l29-17v33" stroke="#FAD25C" strokeOpacity=".75" />
+              <circle cx="438" cy="164" r="3" fill="#FAD25C" />
+              <path d="m192 281-30-17m30 17 29-17m-29 17v34" stroke="#9AD3B0" strokeOpacity=".75" />
+              <circle cx="161" cy="263" r="4" fill="#9AD3B0" />
+              <circle cx="221" cy="264" r="4" fill="#9AD3B0" />
+              <circle cx="192" cy="317" r="4" fill="#9AD3B0" />
+              <rect x="83" y="122" width="94" height="48" rx="12" fill="#0A2A30" fillOpacity=".76" stroke="#fff" strokeOpacity=".16" />
+              <circle cx="102" cy="146" r="5" fill="#9AD3B0" />
+              <path d="M116 142h43M116 151h28" stroke="#fff" strokeOpacity=".48" strokeLinecap="round" />
+              <rect x="437" y="421" width="113" height="57" rx="14" fill="#0A2A30" fillOpacity=".82" stroke="#fff" strokeOpacity=".18" />
+              <path d="M455 458v-13m14 13v-23m14 23v-18m14 18v-29m14 29v-16" stroke="#FAD25C" strokeLinecap="round" strokeWidth="3" />
+              <rect x="94" y="402" width="105" height="54" rx="14" fill="#0A2A30" fillOpacity=".76" stroke="#fff" strokeOpacity=".16" />
+              <path d="M116 430c8-9 16-9 24 0 8 9 16 9 24 0" stroke="#9AD3B0" strokeLinecap="round" strokeWidth="2" />
+              <circle cx="116" cy="430" r="3" fill="#9AD3B0" />
+              <circle cx="164" cy="430" r="3" fill="#9AD3B0" />
+              <circle cx="320" cy="95" r="3" fill="#FAD25C" />
+              <circle cx="505" cy="300" r="3" fill="#9AD3B0" />
+              <circle cx="137" cy="343" r="2" fill="#FAD25C" />
+            </svg>
+            <div className="home-hero-art-caption">
               <span className="home-hero-live-dot" />
               <span>Ideas, connected to impact</span>
             </div>
+            <div className="home-hero-art-index font-sans">01—03 <span>Systems for a changing world</span></div>
           </div>
         </Container>
         <a href="#innovation" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-3 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/45 transition-colors hover:text-white/80 lg:flex">

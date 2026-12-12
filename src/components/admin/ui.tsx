@@ -15,10 +15,11 @@ export const btnDanger = `${btn} border border-red-700/50 text-red-800 hover:bg-
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="admin-page-heading mb-8 flex flex-col gap-4 border-b border-deep/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-sans text-3xl font-semibold tracking-tight">{title}</h1>
-        {description ? <p className="mt-1 max-w-2xl text-base text-deep/75">{description}</p> : null}
+        <p className="mb-2 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-field-800">Ntinginya Tech / Studio</p>
+        <h1 className="font-sans text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        {description ? <p className="mt-2 max-w-2xl text-base text-deep/75">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
     </div>
@@ -26,7 +27,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-2xl border border-deep/15 bg-paper p-4 sm:p-6", className)}>{children}</div>;
+  return <div className={cn("admin-card rounded-2xl border border-deep/10 bg-white p-4 shadow-card sm:p-6", className)}>{children}</div>;
 }
 
 export function Notice({ code, error }: { code?: string; error?: string }) {
@@ -70,7 +71,7 @@ export function StatCard({ label, value, href }: { label: string; value: number;
       <p className="mt-1 font-sans text-sm text-deep/75">{label}</p>
     </>
   );
-  const cls = "block rounded-2xl border border-deep/15 bg-paper p-4 sm:p-5";
+  const cls = "admin-stat-card block rounded-2xl border border-deep/10 bg-white p-4 shadow-card transition-colors sm:p-5";
   return href ? (
     <Link href={href} className={cn(cls, "hover:border-deep/40")}>
       {body}
